@@ -77,7 +77,8 @@ internal sealed class ChoiceStep : AdStepDefinition
 
     public override string GetQuestionText(AdInProgress ad) => _label;
     public override bool IsApplicable(AdInProgress ad) => _applicable?.Invoke(ad) ?? true;
-    public override bool IsCompleted(AdInProgress ad) => !string.IsNullOrEmpty(_get(ad));
+    // Stored values that are no longer offered (removed options) count as unanswered, so the question is asked again.
+    public override bool IsCompleted(AdInProgress ad) => Options.Any(o => o.Value == _get(ad));
     public override string? GetValue(AdInProgress ad) => _get(ad);
     public override void SetValue(AdInProgress ad, string? value) => _set(ad, value);
 }

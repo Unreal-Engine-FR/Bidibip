@@ -112,7 +112,6 @@ internal static class AdPreview
         {
             var kind = ad.ContractType switch
             {
-                "volunteering" => "un.e volontaire",
                 "internship" => "un.e stagiaire",
                 "freelance" => "un.e freelance",
                 "work_study" => "un.e alternant.e",
@@ -127,7 +126,6 @@ internal static class AdPreview
         {
             var kind = ad.ContractType switch
             {
-                "volunteering" => "volontaire",
                 "internship" => "candidat.e pour un stage",
                 "freelance" => "un.e freelance",
                 "work_study" => "candidat.e pour une alternance",
@@ -197,7 +195,6 @@ internal static class AdPreview
 
     public static string GetContractEmoji(string? contractType) => contractType switch
     {
-        "volunteering" => "\ud83e\udd1d",
         "internship" => "\ud83e\ude82",
         "work_study" => "\ud83e\udd13",
         "freelance" => "\ud83e\uddd0",

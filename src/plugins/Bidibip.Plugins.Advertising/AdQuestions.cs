@@ -114,7 +114,7 @@ internal static class AdQuestions
                     ad.QuestionMessages[step.Id] = msg.Id;
                 }
             }
-            else if (step is ChoiceStep choiceStep && !string.IsNullOrEmpty(value))
+            else if (step is ChoiceStep choiceStep && choiceStep.IsCompleted(ad))
             {
                 var builder = new ComponentBuilder();
                 foreach (var option in choiceStep.Options)

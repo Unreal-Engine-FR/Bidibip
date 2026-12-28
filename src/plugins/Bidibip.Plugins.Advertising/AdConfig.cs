@@ -34,9 +34,6 @@ public sealed class AdvertisingTags
     [JsonPropertyName("freelance")]
     public ulong Freelance { get; set; }
 
-    [JsonPropertyName("volunteer")]
-    public ulong Volunteer { get; set; }
-
     [JsonPropertyName("paid")]
     public ulong Paid { get; set; }
 
@@ -105,7 +102,7 @@ public sealed class AdInProgress
     [JsonPropertyName("who_are_you")]
     public string? WhoAreYou { get; set; }
 
-    /// <summary>volunteering, internship, freelance, work_study, fixed_term, open_ended</summary>
+    /// <summary>internship, freelance, work_study, fixed_term, open_ended</summary>
     [JsonPropertyName("contract_type")]
     public string? ContractType { get; set; }
 
@@ -216,10 +213,6 @@ public sealed class AdInProgress
         // Contract type tags
         switch (ContractType)
         {
-            case "volunteering":
-                if (tags.Volunteer != 0) result.Add(tags.Volunteer);
-                if (tags.Unpaid != 0) result.Add(tags.Unpaid);
-                break;
             case "internship":
                 if (tags.Internship != 0) result.Add(tags.Internship);
                 if (HasCompensation == "yes")

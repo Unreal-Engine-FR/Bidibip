@@ -28,7 +28,7 @@ This is the most complex plugin. It provides an interactive workflow for users t
 2. The bot creates a **private thread** in a configured channel
 3. The user goes through a **multi-step form** inside the thread:
    - Title, description, who they are
-   - Contract type (volunteering, internship, freelance, work-study, fixed-term, open-ended)
+   - Contract type (internship, freelance, work-study, fixed-term, open-ended)
    - Role (recruiter or candidate) — this changes which fields are shown
    - Conditional fields: duration, compensation, location, studio name, skills, qualifications, responsibilities
    - Contact method, optional URLs
@@ -77,15 +77,15 @@ The form adapts based on user choices. Here's the full flow:
 ```
 Title → Description → Who are you → Contract type
                                          |
-              +--------------------------+---------------------------+
-              |                          |                           |
-         internship                  freelance/CDD/CDI          volunteering
-              |                          |                           |
-         Duration                   Duration                    (skip pay)
-         Paid? (Y/N)               Compensation                     |
-         Gratification                   |                           |
-              |                          |                           |
-              +--------------------------+---------------------------+
+                          +--------------+--------------+
+                          |                             |
+                     internship                 freelance/CDD/CDI
+                          |                             |
+                     Duration                      Duration
+                     Paid? (Y/N)                   Compensation
+                     Gratification                      |
+                          |                             |
+                          +--------------+--------------+
                                          |
                                        Role
                                          |

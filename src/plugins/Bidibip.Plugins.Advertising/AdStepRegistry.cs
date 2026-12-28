@@ -28,7 +28,6 @@ internal static class AdStepRegistry
             "Quel type de contrat recherches-tu ?",
             ad => ad.ContractType, (ad, v) => ad.ContractType = v,
             [
-                new("volunteering", "\ud83e\udd1d B\u00e9n\u00e9volat (non r\u00e9mun\u00e9r\u00e9)"),
                 new("internship",   "\ud83e\ude82 Stage"),
                 new("work_study",   "\ud83e\udd13 Alternance (r\u00e9mun\u00e9r\u00e9)"),
                 new("freelance",    "\ud83e\uddd0 Freelance",                    Row: 1),
